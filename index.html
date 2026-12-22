@@ -1,128 +1,26 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#16090d">
-<title>Mohtube | قص مقاطع الفيديو</title>
-<style>
-:root{--bg:#10090c;--panel:#1b1015;--panel2:#24131a;--red:#941b2b;--red2:#bd2639;--text:#fff5f6;--muted:#bdaeb2;--line:#43232c;--ok:#4ade80}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#4c111d 0,transparent 48%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
-.wrap{max-width:880px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:42px}
-.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:900;letter-spacing:.3px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#c02b40,#650e1d);display:grid;place-items:center;box-shadow:0 8px 30px #8f182b55}
-.logo svg{width:22px;fill:white}.tag{font-size:11px;color:#e8aab2;border:1px solid #77303d;border-radius:99px;padding:7px 11px;letter-spacing:1px}
-.hero{text-align:center;margin-bottom:28px}.eyebrow{color:#e36b7a;font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(28px,6vw,44px);margin:10px 0 8px;line-height:1.25}.hero p{color:var(--muted);margin:0;font-size:15px}
-.card{background:linear-gradient(160deg,#21131a,#170e12);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 18px 50px #0005}
-label{display:block;font-size:14px;font-weight:750;margin-bottom:10px}.urlrow{display:flex;gap:10px}
-input{width:100%;min-width:0;background:#100a0d;border:1px solid #50303a;color:white;border-radius:13px;padding:14px;font:inherit;outline:none}
-input:focus{border-color:#c33a4d;box-shadow:0 0 0 3px #a51e3025}
-button{border:0;border-radius:13px;padding:13px 18px;background:linear-gradient(135deg,var(--red2),#791322);color:white;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 8px 22px #8b142b35}
-button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#2a1a20;border:1px solid #56303a;box-shadow:none}
-.player{aspect-ratio:16/9;background:#090608;border:1px solid #40212a;border-radius:16px;overflow:hidden;display:grid;place-items:center;color:#907e84;text-align:center}
-.player iframe{width:100%;height:100%;border:0}.placeholder{padding:20px}.placeholder svg{width:48px;fill:#8f2638;margin-bottom:8px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{background:#140c10;border:1px solid #42232c;border-radius:15px;padding:13px}.field input{font-size:22px;font-weight:850;letter-spacing:1px;padding:10px 0 0;border:0;background:transparent;direction:ltr;text-align:center;box-shadow:none}
-.duration{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:13px}.duration strong{color:#ffb4bd;font-size:16px}
-.actions{display:flex;gap:10px;margin-top:18px}.actions button{flex:1}
-.notice{border:1px solid #69414a;background:#26171c;color:#e8cbd0;border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.8;margin-top:16px}
-.status{display:none;margin-top:14px;padding:12px;border-radius:12px;background:#21151a;border:1px solid #51303a;color:#f0d7dc;font-size:13px;line-height:1.7}
-.footer{text-align:center;color:#78676d;font-size:11px;margin-top:30px}
-@media(max-width:560px){.wrap{padding:16px 13px 36px}.top{margin-bottom:32px}.urlrow{flex-direction:column}.urlrow button{width:100%}.card{padding:15px}.actions{flex-direction:column}.fields{gap:8px}.field{padding:10px}.field input{font-size:19px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header class="top">
-  <div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg></span>Mohtube</div>
-  <span class="tag">VIDEO CLIPPER</span>
-</header>
-<section class="hero">
-  <div class="eyebrow">YOUR VIDEO · YOUR MOMENT</div>
-  <h1>قصّ اللحظة التي أعجبتك</h1>
-  <p>أدخل رابط الفيديو وحدد البداية والنهاية لمقطعك.</p>
-</section>
-<section class="card">
-  <label for="videoUrl">رابط فيديو YouTube</label>
-  <div class="urlrow">
-    <input id="videoUrl" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url">
-    <button id="loadBtn">معاينة الفيديو</button>
-  </div>
-</section>
-<section class="card">
-  <div class="player" id="player">
-    <div class="placeholder">
-      <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg>
-      <div>ستظهر معاينة الفيديو هنا</div>
-    </div>
-  </div>
-</section>
-<section class="card">
-  <label>حدد الجزء المطلوب</label>
-  <div class="fields">
-    <div class="field"><label for="startTime">بداية المقطع</label><input id="startTime" value="00:32:00" inputmode="numeric" aria-label="وقت البداية بصيغة ساعات:دقائق:ثوانٍ"></div>
-    <div class="field"><label for="endTime">نهاية المقطع</label><input id="endTime" value="00:35:00" inputmode="numeric" aria-label="وقت النهاية بصيغة ساعات:دقائق:ثوانٍ"></div>
-  </div>
-  <div class="duration"><span>مدة الجزء المحدد</span><strong id="clipDuration">03:00 دقيقة</strong></div>
-  <div class="actions">
-    <button id="previewBtn" class="secondary">معاينة الجزء</button>
-    <button id="extractBtn">استخراج MP4</button>
-  </div>
-  <div class="status" id="status" role="status"></div>
-  <div class="notice">
-    <strong>ملاحظة مهمة:</strong> هذه واجهة Mohtube الأولية. تشغيل المعاينة يتم عبر مشغل YouTube الرسمي. استخراج ملف MP4 من رابط YouTube يحتاج خادماً خلفياً وخدمة معالجة متوافقة مع شروط المنصة وحقوق صاحب المحتوى؛ لم يتم توصيل خدمة استخراج بعد، لذلك زر الاستخراج لن يدّعي إنشاء ملف غير موجود.
-  </div>
-</section>
-<div class="footer">MOHTUBE · واجهة تجريبية مستقلة</div>
-</div>
-<script>
-const $=id=>document.getElementById(id);
-function parseTime(v){
-  const p=v.trim().split(':').map(Number);
-  if(p.length!==2&&p.length!==3) return NaN;
-  if(p.some(n=>!Number.isInteger(n)||n<0)) return NaN;
-  return p.length===2?p[0]*60+p[1]:p[0]*3600+p[1]*60+p[2];
-}
-function fmt(s){
-  const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
-  return h?`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
-}
-function times(){
-  const a=parseTime($('startTime').value),b=parseTime($('endTime').value);
-  if(!Number.isFinite(a)||!Number.isFinite(b)||b<=a){$('clipDuration').textContent='تحقق من الوقت';return null}
-  $('clipDuration').textContent=fmt(b-a)+' دقيقة';return {a,b};
-}
-function videoId(url){
-  try{
-    const u=new URL(url);
-    if(u.hostname==='youtu.be') return u.pathname.slice(1).split('/')[0];
-    if(['youtube.com','www.youtube.com','m.youtube.com','music.youtube.com'].includes(u.hostname)){
-      if(u.pathname==='/watch') return u.searchParams.get('v');
-      const m=u.pathname.match(/^\/(embed|shorts|live)\/([^/?]+)/);return m?m[2]:null;
-    }
-  }catch(e){}
-  return null;
-}
-function showStatus(msg){$('status').style.display='block';$('status').textContent=msg}
-$('loadBtn').addEventListener('click',()=>{
-  const id=videoId($('videoUrl').value);
-  if(!id){showStatus('الرابط غير واضح. أدخل رابط YouTube صحيحاً.');return}
-  $('player').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0" title="معاينة فيديو YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
-  showStatus('تم تحميل مشغل المعاينة الرسمي. حدد أوقات المقطع أدناه.');
-});
-$('startTime').addEventListener('input',times);$('endTime').addEventListener('input',times);
-$('previewBtn').addEventListener('click',()=>{
-  const t=times(),id=videoId($('videoUrl').value);
-  if(!t){showStatus('وقت البداية والنهاية غير صحيح.');return}
-  if(!id){showStatus('أدخل رابط YouTube واعرض الفيديو أولاً.');return}
-  $('player').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?start=${t.a}&end=${t.b}&autoplay=1&rel=0" title="معاينة الجزء المحدد" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
-  showStatus(`معاينة الجزء المحدد: ${fmt(t.a)} إلى ${fmt(t.b)}.`);
-});
-$('extractBtn').addEventListener('click',()=>{
-  const t=times(),id=videoId($('videoUrl').value);
-  if(!id){showStatus('أدخل رابط YouTube صحيحاً أولاً.');return}
-  if(!t){showStatus('تحقق من أوقات البداية والنهاية.');return}
-  showStatus('لم يتم توصيل خادم استخراج MP4 بعد. الواجهة جاهزة، لكن يلزم إعداد خادم مستقل يدعم ملفات يملك المستخدم حق تنزيلها أو يملك إذناً بها.');
-});
-times();
-</script>
-</body>
-</html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#16090d"><title>Mohtube | قص مقاطع الفيديو</title><style>
+:root{--bg:#10090c;--red:#bd2639;--text:#fff5f6;--muted:#bdaeb2;--line:#43232c}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#4c111d 0,transparent 48%),var(--bg);color:var(--text);font-family:system-ui,Tahoma,Arial,sans-serif;min-height:100vh}.wrap{max-width:880px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:38px}.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:900}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#c02b40,#650e1d);display:grid;place-items:center}.logo svg{width:22px;fill:white}.tag{font-size:11px;color:#e8aab2;border:1px solid #77303d;border-radius:99px;padding:7px 11px}.hero{text-align:center;margin-bottom:28px}.eyebrow{color:#e36b7a;font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(28px,6vw,44px);margin:10px 0 8px}.hero p{color:var(--muted);font-size:15px}.card{background:linear-gradient(160deg,#21131a,#170e12);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 18px 50px #0005}label{display:block;font-size:14px;font-weight:750;margin-bottom:10px}input{width:100%;background:#100a0d;border:1px solid #50303a;color:white;border-radius:13px;padding:14px;font:inherit}.filebox{border:1px dashed #81404d;border-radius:16px;padding:18px;text-align:center;background:#140c10}.filebox input{border:0;background:transparent}.player{aspect-ratio:16/9;background:#090608;border:1px solid #40212a;border-radius:16px;overflow:hidden;display:grid;place-items:center;color:#907e84;text-align:center}.player video{width:100%;height:100%;object-fit:contain;background:#050405}.placeholder{padding:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{background:#140c10;border:1px solid #42232c;border-radius:15px;padding:13px}.field input{font-size:22px;font-weight:850;letter-spacing:1px;padding:10px 0 0;border:0;background:transparent;direction:ltr;text-align:center}.duration{display:flex;justify-content:space-between;margin-top:14px;color:var(--muted);font-size:13px}.duration strong{color:#ffb4bd;font-size:16px}.actions{display:flex;gap:10px;margin-top:18px}.actions button{flex:1}button{border:0;border-radius:13px;padding:13px 18px;background:linear-gradient(135deg,var(--red),#791322);color:white;font:inherit;font-weight:800;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#2a1a20;border:1px solid #56303a}.notice,.status{border:1px solid #69414a;background:#26171c;color:#e8cbd0;border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.8;margin-top:16px}.status{display:none}.status.error{border-color:#a33b4c;color:#ffc5cc}.status.ok{border-color:#26764a;color:#c4f5d5}.progress{height:9px;border-radius:99px;background:#39232b;overflow:hidden;margin-top:12px;display:none}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8f1729,#ff6478)}.filemeta{font-size:12px;color:var(--muted);margin-top:8px;word-break:break-word}.download{display:none;margin-top:14px;text-align:center}.download a{display:inline-block;padding:13px 22px;border-radius:13px;background:linear-gradient(135deg,#bd2639,#791322);color:#fff;text-decoration:none;font-weight:850}.footer{text-align:center;color:#78676d;font-size:11px;margin-top:30px}@media(max-width:560px){.wrap{padding:16px 13px 36px}.card{padding:15px}.actions{flex-direction:column}.fields{gap:8px}.field{padding:10px}.field input{font-size:19px}}
+</style></head><body><div class="wrap">
+<header class="top"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg></span>Mohtube</div><span class="tag">VIDEO CLIPPER</span></header>
+<section class="hero"><div class="eyebrow">YOUR VIDEO · YOUR MOMENT</div><h1>قصّ المقطع الذي تريده</h1><p>اختر ملف فيديو من جهازك، وحدد البداية والنهاية، ثم نزّل MP4.</p></section>
+<section class="card"><label for="videoFile">اختر ملف الفيديو من جهازك</label><div class="filebox"><input id="videoFile" type="file" accept="video/*"><div class="filemeta" id="fileMeta">الفيديو يبقى على جهازك ولا يتم رفعه إلى أي خادم.</div></div></section>
+<section class="card"><div class="player" id="player"><div class="placeholder">ستظهر معاينة الفيديو هنا بعد اختيار الملف</div></div></section>
+<section class="card"><label>حدد الجزء المطلوب</label><div class="fields"><div class="field"><label for="startTime">بداية المقطع (س:د:ث)</label><input id="startTime" value="00:00:00" inputmode="numeric"></div><div class="field"><label for="endTime">نهاية المقطع (س:د:ث)</label><input id="endTime" value="00:00:10" inputmode="numeric"></div></div>
+<div class="duration"><span>مدة الجزء المحدد</span><strong id="clipDuration">00:10</strong></div><div class="actions"><button id="previewBtn" class="secondary" disabled>معاينة الجزء</button><button id="extractBtn" disabled>استخراج MP4</button></div><div class="progress" id="progress"><span id="progressBar"></span></div><div class="status" id="status" role="status"></div><div class="download" id="downloadBox"><a id="downloadLink" download="Mohtube-clip.mp4">تنزيل المقطع MP4</a></div>
+<div class="notice"><strong>طريقة العمل:</strong> تتم معالجة الفيديو داخل متصفحك باستخدام FFmpeg WebAssembly. عند أول استخدام سيُحمّل محرك المعالجة (نحو 30 ميجابايت). لا يتم رفع الفيديو إلى خادم. يعتمد الأداء على قوة الجهاز وحجم الملف. استخدم المقاطع التي تملكها أو لديك إذن باستخدامها.</div></section><div class="footer">MOHTUBE · معالجة الفيديو على جهازك</div></div>
+<script type="module">
+import { FFmpeg } from "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js";
+import { fetchFile, toBlobURL } from "https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js";
+const $=id=>document.getElementById(id);let file=null,src=null,out=null,ff=null,loaded=false,busy=false;
+function sec(v){let p=v.trim().split(":").map(Number);if((p.length!==2&&p.length!==3)||p.some(n=>!Number.isInteger(n)||n<0))return NaN;return p.length===2?p[0]*60+p[1]:p[0]*3600+p[1]*60+p[2]}
+function fmt(s){let h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=Math.floor(s%60);return h?String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0"):String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}
+function range(){let a=sec($("startTime").value),b=sec($("endTime").value);if(!Number.isFinite(a)||!Number.isFinite(b)||b<=a){$("clipDuration").textContent="تحقق من الوقت";return null}let v=$("videoPreview");if(v&&Number.isFinite(v.duration)&&b>v.duration){$("clipDuration").textContent="النهاية بعد مدة الفيديو";return null}$("clipDuration").textContent=fmt(b-a);return {a,b}}
+function msg(s,c=""){let e=$("status");e.style.display="block";e.className="status "+c;e.textContent=s}
+function busyState(v){busy=v;$("extractBtn").disabled=v||!file;$("previewBtn").disabled=v||!file;$("videoFile").disabled=v}
+$("videoFile").addEventListener("change",e=>{let f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith("video/")){msg("الملف المختار ليس فيديو.","error");return}file=f;if(src)URL.revokeObjectURL(src);if(out){URL.revokeObjectURL(out);out=null}src=URL.createObjectURL(f);$("player").innerHTML='<video id="videoPreview" controls playsinline></video>';$("videoPreview").src=src;$("fileMeta").textContent=f.name+" · "+(f.size/1048576).toFixed(1)+" MB";$("downloadBox").style.display="none";$("startTime").value="00:00:00";$("endTime").value="00:00:10";$("videoPreview").addEventListener("loadedmetadata",()=>{$("endTime").value=fmt(Math.min(10,Math.floor($("videoPreview").duration)||10));range()});$("extractBtn").disabled=false;$("previewBtn").disabled=false;msg("تم اختيار الفيديو. حدد وقت البداية والنهاية.")});
+$("startTime").addEventListener("input",range);$("endTime").addEventListener("input",range);
+$("previewBtn").addEventListener("click",()=>{let t=range();if(!t)return;let v=$("videoPreview");v.currentTime=t.a;v.play();v.ontimeupdate=()=>{if(v.currentTime>=t.b){v.pause();v.ontimeupdate=null}};msg("معاينة الجزء المحدد من "+fmt(t.a)+" إلى "+fmt(t.b))});
+async function loadFF(){if(loaded)return;msg("جارٍ تحميل محرك القص لأول مرة. أبقِ الصفحة مفتوحة...");let base="https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";ff=new FFmpeg();ff.on("progress",({progress})=>$("progressBar").style.width=Math.max(0,Math.min(100,progress*100))+"%");await ff.load({coreURL:await toBlobURL(base+"/ffmpeg-core.js","text/javascript"),wasmURL:await toBlobURL(base+"/ffmpeg-core.wasm","application/wasm")});loaded=true}
+$("extractBtn").addEventListener("click",async()=>{let t=range();if(!file||!t||busy){msg("اختر فيديو وتأكد من أوقات القص.","error");return}busyState(true);$("downloadBox").style.display="none";$("progress").style.display="block";$("progressBar").style.width="0%";try{await loadFF();msg("جارٍ تجهيز الفيديو...");let ext=(file.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"")||"mp4",input="input."+ext,output="mohtube-clip.mp4";await ff.writeFile(input,await fetchFile(file));msg("جارٍ قص المقطع وتحويله إلى MP4. لا تغلق الصفحة.");await ff.exec(["-ss",t.a.toFixed(3),"-i",input,"-t",(t.b-t.a).toFixed(3),"-map","0:v:0","-map","0:a?","-c:v","libx264","-preset","ultrafast","-crf","23","-c:a","aac","-b:a","128k","-movflags","+faststart",output]);let data=await ff.readFile(output);if(out)URL.revokeObjectURL(out);out=URL.createObjectURL(new Blob([data.buffer],{type:"video/mp4"}));$("downloadLink").href=out;$("downloadBox").style.display="block";$("progressBar").style.width="100%";msg("اكتمل القص. ملف MP4 جاهز للتنزيل.","ok");await ff.deleteFile(input);await ff.deleteFile(output)}catch(err){console.error(err);msg("تعذر إكمال القص: "+(err?.message||"خطأ غير معروف")+". جرّب ملفاً أصغر أو متصفحاً أحدث.","error")}finally{busyState(false)}});
+range();
+</script></body></html>
