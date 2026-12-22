@@ -31,7 +31,7 @@ label{display:block;font-size:14px;font-weight:800;margin:0 0 9px}input{width:10
 </main>
 <script>
 const $=id=>document.getElementById(id);let player=null,apiReady=false,videoId=null,playerReady=false,clipTimer=null;
-function parseId(raw){try{const u=new URL(raw.trim());if(u.hostname==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||null;if(!/(^|\\.)youtube\\.com$/.test(u.hostname))return null;if(u.pathname==="/watch")return u.searchParams.get("v");const m=u.pathname.match(/^\\/(embed|shorts|live)\\/([^/?]+)/);return m?m[2]:null}catch{return null}}
+function parseId(raw){try{const u=new URL(raw.trim());if(u.hostname==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||null;if(!/(^|\.)youtube\.com$/.test(u.hostname))return null;if(u.pathname==="/watch")return u.searchParams.get("v");const m=u.pathname.match(/^\/(embed|shorts|live)\/([^/?]+)/);return m?m[2]:null}catch{return null}}
 function seconds(s){const p=s.trim().split(":").map(Number);if((p.length!==2&&p.length!==3)||p.some(n=>!Number.isInteger(n)||n<0||n>59&&p.indexOf(n)!==0))return NaN;return p.length===2?p[0]*60+p[1]:p[0]*3600+p[1]*60+p[2]}
 function stamp(n){n=Math.max(0,Math.floor(n));return [Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(x=>String(x).padStart(2,"0")).join(":")}
 function show(message,type=""){const e=$("status");e.style.display="block";e.className="status "+type;e.textContent=message}
